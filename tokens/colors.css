@@ -1,0 +1,104 @@
+/* ============================================================
+   ByteTribe — Color tokens
+   Dark-first, Raycast-inspired: near-black grounds, hairline
+   borders, one warm brand red as the sole strong accent.
+   Built in OKLCH so hue/chroma stay consistent across ramps.
+   ============================================================ */
+
+:root {
+  /* ---- brand red (primary accent) ---- */
+  --red-1: oklch(20% 0.05 25);
+  --red-2: oklch(28% 0.09 25);
+  --red-4: oklch(45% 0.16 25);
+  --red-6: oklch(60% 0.21 25);   /* --brand — core ByteTribe red */
+  --red-7: oklch(67% 0.22 25);
+  --red-8: oklch(75% 0.19 25);
+  --red-9: oklch(85% 0.11 25);
+
+  /* ---- amber (secondary accent — same warm family, shifted hue) ---- */
+  --amber-4: oklch(48% 0.10 75);
+  --amber-6: oklch(72% 0.15 75);
+  --amber-7: oklch(80% 0.14 75);
+
+  /* ---- neutrals (near-black → near-white, near-zero chroma) ---- */
+  --gray-0: oklch(12% 0.003 260);   /* app ground, darkest */
+  --gray-1: oklch(15% 0.003 260);
+  --gray-2: oklch(18% 0.004 260);
+  --gray-3: oklch(22% 0.004 260);
+  --gray-4: oklch(27% 0.005 260);
+  --gray-5: oklch(34% 0.006 260);
+  --gray-6: oklch(45% 0.006 260);
+  --gray-7: oklch(58% 0.006 260);
+  --gray-8: oklch(72% 0.005 260);
+  --gray-9: oklch(85% 0.004 260);
+  --gray-10: oklch(94% 0.003 90);
+  --gray-11: oklch(97% 0.002 90);
+
+  /* ================= semantic — dark theme (default) ================= */
+  --bg: var(--gray-0);
+  --bg-elevated: var(--gray-1);
+  --surface: oklch(17% 0.004 260 / 1);
+  --surface-2: oklch(21% 0.004 260 / 1);
+  --surface-translucent: oklch(21% 0.004 260 / 0.6);
+  --overlay-scrim: oklch(10% 0 0 / 0.6);
+
+  --border: oklch(100% 0 0 / 0.08);
+  --border-strong: oklch(100% 0 0 / 0.14);
+  --border-focus: var(--red-6);
+
+  --text-primary: var(--gray-11);
+  --text-secondary: var(--gray-8);
+  --text-tertiary: var(--gray-6);
+  --text-disabled: var(--gray-5);
+  --text-on-brand: oklch(99% 0 0);
+
+  --brand: var(--red-6);
+  --brand-hover: var(--red-7);
+  --brand-active: var(--red-4);
+  --brand-subtle: oklch(60% 0.21 25 / 0.12);
+  --brand-subtle-border: oklch(60% 0.21 25 / 0.28);
+
+  --accent-2: var(--amber-6);
+  --accent-2-subtle: oklch(72% 0.15 75 / 0.14);
+
+  --success: oklch(68% 0.15 148);
+  --success-subtle: oklch(68% 0.15 148 / 0.14);
+  --warning: var(--amber-6);
+  --warning-subtle: oklch(72% 0.15 75 / 0.14);
+  --danger: oklch(62% 0.20 22);
+  --danger-subtle: oklch(62% 0.20 22 / 0.14);
+  --info: oklch(70% 0.12 240);
+  --info-subtle: oklch(70% 0.12 240 / 0.14);
+
+  --link: var(--red-7);
+  --link-hover: var(--red-8);
+
+  color-scheme: dark;
+}
+
+/* ================= light theme (opt-in) ================= */
+:root[data-theme="light"] {
+  --bg: oklch(98% 0.003 90);
+  --bg-elevated: oklch(100% 0 0);
+  --surface: oklch(100% 0 0);
+  --surface-2: oklch(96% 0.003 90);
+  --surface-translucent: oklch(100% 0 0 / 0.7);
+  --overlay-scrim: oklch(20% 0 0 / 0.35);
+
+  --border: oklch(20% 0 0 / 0.09);
+  --border-strong: oklch(20% 0 0 / 0.16);
+
+  --text-primary: oklch(20% 0.006 260);
+  --text-secondary: oklch(38% 0.006 260);
+  --text-tertiary: oklch(52% 0.006 260);
+  --text-disabled: oklch(70% 0.005 260);
+
+  --brand: oklch(55% 0.20 25);
+  --brand-hover: oklch(48% 0.19 25);
+  --brand-active: oklch(42% 0.18 25);
+
+  --link: oklch(50% 0.19 25);
+  --link-hover: oklch(44% 0.18 25);
+
+  color-scheme: light;
+}

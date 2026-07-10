@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bytetribe — o laboratório em público</title>
+  <meta name="description"
+    content="Pesquisamos, construímos e documentamos IA aplicada em público. Radar, Labs, comunidade e playbooks — um ecossistema, não uma consultoria.">
+  <link rel="icon" href="./assets/logos/bytetribe-mark-mono.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="./_ds_bundle.js"></script>
+  <style>
+    body {
+      background: var(--bg);
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .glow {
+      background: radial-gradient(120% 70% at 50% -10%, oklch(60% 0.21 25 / 0.14) 0%, transparent 55%), var(--bg);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none !important;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr !important;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { Button, Badge, Card, LabCard, NewsletterBlock, PricingCard, CommunityCard } = window.ByteTribe;
+
+    function Nav() {
+      return (
+        <div className="wrap" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "22px 24px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <img src="./assets/logos/bytetribe-mark-mono.png" style={{ width: 24, height: 24 }} alt="bytetribe" />
+            <span style={{ font: "var(--text-h4)", color: "var(--text-primary)", letterSpacing: "var(--tracking-tight)" }}>bytetribe</span>
+          </div>
+          <div className="nav-links" style={{ display: "flex", gap: 28, font: "var(--text-body-sm)", color: "var(--text-secondary)" }}>
+            <a href="#lab">Labs</a>
+            <a href="#radar">Radar</a>
+            <a href="#comunidade">Comunidade</a>
+            <a href="#precos">Preços</a>
+          </div>
+          <Button size="sm">Assinar grátis</Button>
+        </div>
+      );
+    }
+
+    function Hero() {
+      return (
+        <div className="wrap" style={{ padding: "64px 24px 40px" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 9, font: "var(--text-mono-sm)", letterSpacing: "var(--tracking-eyebrow)", textTransform: "uppercase", color: "var(--brand)" }}>
+            <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--brand)", boxShadow: "0 0 10px var(--brand)" }} />
+            bytetribe · laboratório público de IA
+          </div>
+          <h1 style={{ font: "var(--text-display-1)", letterSpacing: "var(--tracking-tight)", color: "var(--text-primary)", margin: "20px 0 0", maxWidth: 640 }}>
+            O laboratório<br />em público.
+          </h1>
+          <p style={{ font: "var(--text-body-lg)", color: "var(--text-secondary)", maxWidth: "56ch", marginTop: 22 }}>
+            Pesquisamos, construímos e documentamos IA aplicada — antes de qualquer opinião, tem um experimento rodando de verdade. Radar, Labs, comunidade e playbooks: um ecossistema pra você acompanhar, participar e construir junto.
+          </p>
+          <div style={{ display: "flex", gap: 12, marginTop: 28, flexWrap: "wrap" }}>
+            <Button size="lg">Assinar o Radar, grátis</Button>
+            <Button size="lg" variant="secondary">Ver os Labs</Button>
+          </div>
+        </div>
+      );
+    }
+
+    function Thesis() {
+      return (
+        <div className="wrap" style={{ padding: "40px 24px" }}>
+          <div style={{ borderLeft: "2px solid var(--brand)", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: "22px 24px" }}>
+            <p style={{ font: "var(--text-body-lg)", color: "var(--text-primary)", margin: 0 }}>
+              Pesquisamos antes de opinar. Construímos antes de publicar. <strong style={{ color: "var(--brand)" }}>A promessa nunca ultrapassa o que se prova ao vivo.</strong>
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    function StatsBar() {
+      const stats = [
+        ["10+ anos", "de engenharia real"],
+        ["~R$0/mês", "custo de IA no Twin"],
+        ["8 repos", "orquestrados por um dev"],
+      ];
+      return (
+        <div className="wrap grid-3" style={{ padding: "8px 24px 40px", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
+          {stats.map(([n, d]) => (
+            <div key={n} style={{ border: "1px solid var(--border)", borderRadius: "var(--radius-lg)", padding: "18px 20px" }}>
+              <div style={{ font: "var(--text-mono-lg)", color: "var(--brand)" }}>{n}</div>
+              <div style={{ font: "var(--text-body-sm)", color: "var(--text-secondary)", marginTop: 4 }}>{d}</div>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    function LabSection() {
+      return (
+        <div id="lab" className="wrap" style={{ padding: "56px 24px", borderTop: "1px solid var(--border)" }}>
+          <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
+            <div>
+              <Badge tone="brand">Laboratório · pesquisa aplicada</Badge>
+              <h2 style={{ font: "var(--text-h1)", color: "var(--text-primary)", margin: "12px 0 0" }}>Experimentos reais, com metodologia e resultado documentado</h2>
+            </div>
+            <Button variant="ghost">Ver todos os Labs →</Button>
+          </div>
+          <div className="grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <LabCard
+              title="Twin/Collab"
+              summary="Hipótese: um oráculo de IA multi-repo reduz o tempo de decisão de engenharia. Resultado: sim — e por quase R$0."
+              stack={["NVIDIA free tier", "OpenCode"]}
+              cost="~R$0/mês"
+            />
+            <LabCard
+              title="O Córtex"
+              summary="Hipótese: IA em background pode enriquecer e priorizar sem o humano pedir. Em produção, sendo validada toda semana."
+              stack={["Agentic RAG", "Background jobs"]}
+              status="Em produção"
+            />
+          </div>
+        </div>
+      );
+    }
+
+    function RadarSection() {
+      return (
+        <div id="radar" className="wrap" style={{ padding: "56px 24px", borderTop: "1px solid var(--border)" }}>
+          <Badge tone="warning">Radar · editorial semanal</Badge>
+          <h2 style={{ font: "var(--text-h1)", color: "var(--text-primary)", margin: "12px 0 20px" }}>O que realmente merece sua atenção em IA aplicada</h2>
+          <div className="grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <NewsletterBlock issueNumber={4} kind="Radar" title="A corrida da IA: de bilhões em funding a gargalos que custam milhões" excerpt="Notícias, ferramentas e oportunidades da semana — filtradas por quem constrói." date="jul 2026" />
+            <NewsletterBlock issueNumber={3} kind="Radar" title="O mapa de custo real por trás de cada modelo novo" excerpt="Arquitetura, tendência e o veredito: vale usar ou não." date="jun 2026" />
+          </div>
+          <p style={{ font: "var(--text-body-sm)", color: "var(--text-tertiary)", marginTop: 20 }}>
+            O Radar filtra o que merece atenção. Os experimentos, esses, acontecem nos Labs.
+          </p>
+        </div>
+      );
+    }
+
+    function CommunitySection() {
+      return (
+        <div id="comunidade" className="wrap" style={{ padding: "56px 24px", borderTop: "1px solid var(--border)" }}>
+          <h2 style={{ font: "var(--text-h1)", color: "var(--text-primary)", margin: "0 0 8px" }}>A comunidade move o laboratório</h2>
+          <p style={{ font: "var(--text-body)", color: "var(--text-secondary)", maxWidth: "58ch", marginBottom: 24 }}>
+            Uma pergunta vira experimento. Um experimento vira Lab. Um Lab vira playbook. Um playbook vira produto.
+          </p>
+          <div className="grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 24 }}>
+            <Card style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              <Badge tone="neutral">Comunidade gratuita</Badge>
+              <div style={{ font: "var(--text-h3)", color: "var(--text-primary)" }}>Entre e acompanhe de perto</div>
+              <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10, font: "var(--text-body-sm)", color: "var(--text-secondary)" }}>
+                <li>Networking com quem constrói</li>
+                <li>Discussões e feedback</li>
+                <li>Espaço pra perguntas</li>
+                <li style={{ color: "var(--text-primary)" }}>3 Labs gratuitos por mês</li>
+              </ul>
+              <Button variant="secondary" size="sm">Entrar grátis</Button>
+            </Card>
+            <Card style={{ display: "flex", flexDirection: "column", gap: 16, border: "1px solid var(--brand)" }}>
+              <Badge tone="brand">Comunidade premium</Badge>
+              <div style={{ font: "var(--text-h3)", color: "var(--text-primary)" }}>Participe da pesquisa</div>
+              <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10, font: "var(--text-body-sm)", color: "var(--text-secondary)" }}>
+                <li>Acesso a todos os Labs</li>
+                <li>Playbooks e templates</li>
+                <li>Workshops e office hours</li>
+                <li>Acesso antecipado a produtos</li>
+              </ul>
+              <Button size="sm">Virar membro</Button>
+            </Card>
+          </div>
+          <CommunityCard author="Marina" tag="automação" question="Como automatizo meu comercial com IA sem perder o toque humano?" replies={12} />
+        </div>
+      );
+    }
+
+    function PricingSection() {
+      return (
+        <div id="precos" className="wrap" style={{ padding: "56px 24px 96px", borderTop: "1px solid var(--border)" }}>
+          <h2 style={{ font: "var(--text-h1)", color: "var(--text-primary)", margin: "0 0 20px" }}>A jornada dentro do ecossistema</h2>
+          <div className="grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
+            <PricingCard
+              tier="01 · entrada"
+              name="Radar"
+              description="Nossa curadoria sobre IA aplicada: notícias, ferramentas, oportunidades e análises. Sem hype."
+              features={["Editorial semanal", "Filtrado por quem constrói", "Convites pros Labs"]}
+              action={<Button variant="secondary" size="sm">Assinar grátis</Button>}
+            />
+            <PricingCard
+              tier="02 · comunidade"
+              name="Comunidade"
+              description="O principal produto recorrente da bytetribe. Participe da pesquisa, não só do conteúdo."
+              features={["Todos os Labs", "Playbooks e templates", "Workshops e office hours", "Acesso antecipado a produtos"]}
+              featured
+              action={<Button size="sm">R$ 25,00/mês</Button>}
+            />
+            <PricingCard
+              tier="03 · produtos & serviços"
+              name="Produtos & serviços"
+              description="A consequência natural de quem precisa transformar conhecimento em execução."
+              features={["Templates e micro-SaaS", "Implementação sob demanda", "Retainer mensal"]}
+              action={<Button variant="secondary" size="sm">Falar com o time</Button>}
+            />
+          </div>
+        </div>
+      );
+    }
+
+    function Footer() {
+      return (
+        <div className="wrap" style={{ padding: "48px 24px 80px", borderTop: "1px solid var(--border)", textAlign: "center" }}>
+          <div style={{ font: "var(--text-h2)", color: "var(--text-primary)", marginBottom: 20, maxWidth: 640, marginLeft: "auto", marginRight: "auto" }}>
+            As melhores oportunidades não aparecem nas notícias.<br />Elas aparecem nos experimentos.
+          </div>
+          <Button size="lg">Entrar para o laboratório</Button>
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <div className="glow">
+          <Nav />
+          <Hero />
+          <Thesis />
+          <StatsBar />
+          <LabSection />
+          <RadarSection />
+          <CommunitySection />
+          <PricingSection />
+          <Footer />
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+
+</html>

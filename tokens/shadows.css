@@ -1,0 +1,21 @@
+/* ByteTribe — elevation. Dark UI reads depth mostly through
+   hairline borders + a subtle lighter surface; shadows stay soft
+   and low-contrast (never a hard drop shadow) and only appear at
+   the popover/dialog/overlay tiers. */
+:root {
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px oklch(0% 0 0 / 0.3);
+  --shadow-sm: 0 2px 6px oklch(0% 0 0 / 0.32), 0 0 0 1px var(--border);
+  --shadow-md: 0 8px 24px oklch(0% 0 0 / 0.38), 0 0 0 1px var(--border);
+  --shadow-lg: 0 16px 48px oklch(0% 0 0 / 0.45), 0 0 0 1px var(--border-strong);
+  --shadow-xl: 0 24px 64px oklch(0% 0 0 / 0.5), 0 0 0 1px var(--border-strong);
+  --shadow-brand-glow: 0 0 0 1px var(--brand-subtle-border), 0 8px 32px oklch(60% 0.21 25 / 0.18);
+}
+
+:root[data-theme="light"] {
+  --shadow-xs: 0 1px 2px oklch(0% 0 0 / 0.06);
+  --shadow-sm: 0 2px 6px oklch(0% 0 0 / 0.06), 0 0 0 1px var(--border);
+  --shadow-md: 0 8px 24px oklch(0% 0 0 / 0.08), 0 0 0 1px var(--border);
+  --shadow-lg: 0 16px 48px oklch(0% 0 0 / 0.12), 0 0 0 1px var(--border-strong);
+  --shadow-xl: 0 24px 64px oklch(0% 0 0 / 0.16), 0 0 0 1px var(--border-strong);
+}

@@ -1,0 +1,14 @@
+/* ByteTribe — motion. Fast, quiet, functional: micro-interactions
+   under 150ms, overlays under 220ms, nothing bounces. Motion
+   explains state change, it never performs. */
+:root {
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+
+  --duration-instant: 80ms;
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+  --duration-page: 320ms;
+}

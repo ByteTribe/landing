@@ -1,0 +1,41 @@
+/* ============================================================
+   ByteTribe — Typography tokens
+   Sans for UI/editorial (Inter), monospace for code + technical
+   accents (JetBrains Mono) — mirrors the phosphor/terminal cue
+   already established in ByteTribe's own playbook doc.
+   ============================================================ */
+
+:root {
+  --font-sans: "Inter", ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  /* display / headings */
+  --text-display-1: 600 clamp(40px, 5.2vw, 64px) / 1.05 var(--font-sans);
+  --text-display-2: 600 clamp(32px, 4vw, 46px) / 1.08 var(--font-sans);
+  --text-h1: 600 32px/1.15 var(--font-sans);
+  --text-h2: 600 24px/1.2 var(--font-sans);
+  --text-h3: 600 19px/1.3 var(--font-sans);
+  --text-h4: 600 16px/1.35 var(--font-sans);
+
+  /* body */
+  --text-body-lg: 400 18px/1.6 var(--font-sans);
+  --text-body: 400 15px/1.6 var(--font-sans);
+  --text-body-sm: 400 13.5px/1.5 var(--font-sans);
+  --text-caption: 500 12px/1.4 var(--font-sans);
+  --text-label: 600 12px/1.2 var(--font-sans);
+
+  /* mono / technical */
+  --text-mono-lg: 600 17px/1.4 var(--font-mono);
+  --text-mono: 500 13px/1.5 var(--font-mono);
+  --text-mono-sm: 500 11.5px/1.4 var(--font-mono);
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: -0.006em;
+  --tracking-wide: 0.02em;
+  --tracking-eyebrow: 0.14em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}
